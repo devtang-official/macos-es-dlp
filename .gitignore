@@ -42,3 +42,18 @@ fastlane/report.xml
 fastlane/Preview.html
 fastlane/screenshots/**/*.png
 fastlane/test_output
+
+# macOS
+.DS_Store
+
+# Xcode build output
+build/
+DerivedData/
+*.xcuserstate
+
+# Signing material (never commit)
+*.p12
+*.cer
+*.certSigningRequest
+*.provisionprofile
+*.mobileprovision
