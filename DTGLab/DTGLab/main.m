@@ -33,11 +33,11 @@ int main(int argc, const char * argv[]) {
         });
         
         if (result != ES_NEW_CLIENT_RESULT_SUCCESS) {
-            [DTGLog logLevel:DTGLogLevelError write:@"es_new_client: %s", DTGResultName(result)];
+            [DTGLog logLevel:DTG_LOG_LEVEL_ERROR write:@"es_new_client: %s", DTGResultName(result)];
             [DTGLog close];
             return 1;
         }
-        [DTGLog logLevel:DTGLogLevelRelease write:@"es_new_client: %s", DTGResultName(result)];
+        [DTGLog logLevel:DTG_LOG_LEVEL_RELEASE write:@"es_new_client: %s", DTGResultName(result)];
     }
     return NSApplicationMain(argc, argv);
 }
