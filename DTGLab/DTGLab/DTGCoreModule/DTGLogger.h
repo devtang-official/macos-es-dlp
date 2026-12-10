@@ -33,4 +33,9 @@ typedef NS_ENUM(NSInteger, DTGLogLevel) {
 // initializeWithFileOutput: 전에는 nil이다.
 extern DTGLogger * _Nullable DTGLog;
 
+// usage..
+// DTG_LOG(DTG_LOG_LEVEL_ERROR, @"my name is.. %@", name);
+#define DTG_LOG(level, format, ...) \
+    [DTGLog logLevel:level write:(@"%s " format), __func__, ##__VA_ARGS__]
+
 NS_ASSUME_NONNULL_END
