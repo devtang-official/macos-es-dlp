@@ -19,6 +19,7 @@ int main(int argc, const char * argv[]) {
         [DTGLogger initializeWithFileOutput:YES];
         [DTGCorePolicy setEnabled:YES forPolicy:DTG_POLICY_EXTERNAL_VOLUME];
         [DTGCorePolicy setEnabled:YES forPolicy:DTG_POLICY_SCREEN_CAPTURE];
+        [DTGCorePolicy setEnabled:YES forPolicy:DTG_POLICY_WATERMARK];
         
         g_volume_guard = [[DTGGuardExternalVolume alloc] init];
         g_capture_guard = [[DTGGuardScreenCapture alloc] init];
