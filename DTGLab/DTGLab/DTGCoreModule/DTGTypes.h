@@ -13,7 +13,10 @@ typedef NS_ENUM(NSInteger, DTGPolicyType) {
     DTG_POLICY_PRINT,
     DTG_POLICY_AIRDROP,
     DTG_POLICY_WATERMARK,
+    DTG_POLICY_COUNT,
 };
 
-// 정책을 추가하면 마지막 항목 이름으로 바꾼다.
-enum { DTG_POLICY_COUNT = DTG_POLICY_WATERMARK + 1 };
+typedef NS_ENUM(NSInteger, DTGPolicyAction) {
+    DTG_POLICY_ACTION_BLOCK  = 0,
+    DTG_POLICY_ACTION_DETECT = 1,
+};
