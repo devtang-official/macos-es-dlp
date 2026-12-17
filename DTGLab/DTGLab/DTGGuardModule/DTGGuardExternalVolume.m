@@ -36,7 +36,7 @@
     // 네트워크 공유처럼 디스크 장치가 아닌 것은 대상이 아니다.
     if (strncmp(devicePath, "/dev/", 5) != 0) return NO;
 
-    io_service_t media = IOServiceGetMatchingService(kIOMasterPortDefault, IOBSDNameMatching(kIOMasterPortDefault, 0, devicePath + 5));
+    io_service_t media = IOServiceGetMatchingService(kIOMainPortDefault, IOBSDNameMatching(kIOMainPortDefault, 0, devicePath + 5));
     if (!media) return NO;
 
     // 볼륨에서 부모 쪽으로 올라가며 디스크가 연결된 방식을 찾는다.
