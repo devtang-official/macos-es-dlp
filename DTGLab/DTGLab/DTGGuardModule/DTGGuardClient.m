@@ -78,10 +78,17 @@
     return YES;
 }
 
+- (void)didReceiveNotifyMessage:(const es_message_t *)message {
+}
+
 #pragma mark - Private method -
 - (void)respondMessage:(const es_message_t *)message client:(es_client_t *)client {
+    if (message->action_type == ES_ACTION_TYPE_NOTIFY) {
+        [self didReceiveNotifyMessage:message];
+        return;
+    }
+
     BOOL allow = [self shouldAllowMessage:message];
-    if (message->action_type != ES_ACTION_TYPE_AUTH) return;
 
     // AUTH_OPEN만 허용/거부 값이 아니라 허용할 열기 플래그로 응답한다.
     if (message->event_type == ES_EVENT_TYPE_AUTH_OPEN) {

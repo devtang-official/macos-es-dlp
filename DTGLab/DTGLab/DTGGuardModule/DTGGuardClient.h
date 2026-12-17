@@ -23,6 +23,7 @@ NS_ASSUME_NONNULL_BEGIN
 - (NSArray<NSNumber *> *)eventTypes;
 // ES 핸들러 스레드에서 불린다. 그 자리에서 바로 답해야 한다.
 - (BOOL)shouldAllowMessage:(const es_message_t *)message;
+- (void)didReceiveNotifyMessage:(const es_message_t *)message;
 
 @end
 
