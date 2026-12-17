@@ -46,6 +46,10 @@
     return NO;
 }
 
+- (NSString *)targetForMessage:(const es_message_t *)message {
+    return [self stringFromToken:message->event.exec.target->executable->path];
+}
+
 #pragma mark - Private method -
 - (BOOL)isScreenCaptureProcess:(const es_process_t *)process {
     es_string_token_t signingId = process->signing_id;
@@ -65,11 +69,6 @@
         if ([path isEqualToString:client] || [path hasPrefix:[client stringByAppendingString:@"/"]]) return YES;
     }
     return NO;
-}
-
-- (NSString *)stringFromToken:(es_string_token_t)token {
-    if (token.length == 0) return @"";
-    return [[NSString alloc] initWithBytes:token.data length:token.length encoding:NSUTF8StringEncoding] ?: @"";
 }
 
 - (void)loadScreenCaptureApps {

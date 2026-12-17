@@ -7,6 +7,8 @@
 
 #import <Cocoa/Cocoa.h>
 #import "DTGLogger.h"
+#import "DTGPolicyEventLog.h"
+
 #import "DTGCorePolicy.h"
 #import "DTGGuardExternalVolume.h"
 #import "DTGGuardScreenCapture.h"
@@ -19,6 +21,11 @@ static DTGGuardAirDrop *g_airdrop_guard = nil;
 int main(int argc, const char * argv[]) {
     @autoreleasepool {
         [DTGLogger initializeWithFileOutput:YES];
+    
+        if (![DTGPolicyEventLog openAtPath:DTG_POLICY_EVENT_LOG_PATH]) {
+            DTG_LOG(DTG_LOG_LEVEL_ERROR, @"DTG policy event log open failed.");
+        }
+        
         [DTGCorePolicy setEnabled:YES forPolicy:DTG_POLICY_EXTERNAL_VOLUME];
         [DTGCorePolicy setEnabled:YES forPolicy:DTG_POLICY_SCREEN_CAPTURE];
         [DTGCorePolicy setEnabled:YES forPolicy:DTG_POLICY_WATERMARK];
@@ -30,16 +37,19 @@ int main(int argc, const char * argv[]) {
         
         if (![g_volume_guard startPolicyGuard]) {
             [DTGLog close];
+            [DTGPolicyEventLog close];
             return 1;
         }
         
         if (![g_capture_guard startPolicyGuard]) {
             [DTGLog close];
+            [DTGPolicyEventLog close];
             return 1;
         }
         
         if (![g_airdrop_guard startPolicyGuard]) {
             [DTGLog close];
+            [DTGPolicyEventLog close];
             return 1;
         }
         

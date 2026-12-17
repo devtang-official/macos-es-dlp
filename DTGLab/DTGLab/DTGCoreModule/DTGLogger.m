@@ -41,7 +41,7 @@ DTGLogger *DTGLog = nil;
 - (instancetype)initPrivate {
     self = [super init];
     if (self) {
-        _log_queue = dispatch_queue_create("com.devtang.dtglab.logger", DISPATCH_QUEUE_SERIAL);
+        _log_queue = dispatch_queue_create("com.devtang.dtgclient.logger", DISPATCH_QUEUE_SERIAL);
         _line_formatter = [[NSDateFormatter alloc] init];
         _line_formatter.locale = [NSLocale localeWithLocaleIdentifier:@"en_US_POSIX"];
         _line_formatter.dateFormat = @"HH:mm:ss.SSS";

@@ -8,6 +8,9 @@
 #import "DTGGuardClient.h"
 #import "DTGCorePolicy.h"
 #import "DTGLogger.h"
+#import "DTGPolicyEventLog.h"
+
+#include <bsm/libbsm.h>
 
 @interface DTGGuardClient ()
 {
@@ -63,6 +66,43 @@
     DTG_LOG(DTG_LOG_LEVEL_RELEASE, @"%@ stopped", NSStringFromClass([self class]));
 }
 
+- (NSString *)stringFromToken:(es_string_token_t)token {
+    if (token.length == 0) return @"";
+    return [[NSString alloc] initWithBytes:token.data length:token.length encoding:NSUTF8StringEncoding] ?: @"";
+}
+
+- (DTGPolicyEvent *)eventWithMessage:(const es_message_t *)message
+                              action:(DTGPolicyAction)action
+                              target:(nullable NSString *)target
+                              detail:(nullable NSString *)detail {
+    const es_process_t *proc = message->process;
+    const struct timespec ts = message->time;
+    NSDate *date = [NSDate dateWithTimeIntervalSince1970:(NSTimeInterval)ts.tv_sec + (NSTimeInterval)ts.tv_nsec / NSEC_PER_SEC];
+    
+    NSString *procPath = [self stringFromToken:proc->executable->path];
+    NSString *procSigningId = [self stringFromToken:proc->signing_id];
+    NSString *procTeamId = [self stringFromToken:proc->team_id];
+    
+    if (procTeamId.length == 0) procTeamId = nil;
+    
+    DTGPolicyEvent *policyEvent = [[DTGPolicyEvent alloc] initWithTimestamp:date
+                                                          policyType:[self policyType]
+                                                          action:action
+                                                          esEventType:message->event_type
+                                                          processPath:procPath
+                                                          signingId:procSigningId
+                                                          teamId:procTeamId
+                                                          pid:audit_token_to_pid(proc->audit_token)
+                                                          uid:audit_token_to_euid(proc->audit_token)
+                                                          userName:nil target:target detail:detail];
+    
+    return policyEvent;
+}
+
+- (void)recordEvent:(DTGPolicyEvent *)event {
+    [DTGPolicyEventLog appendEvent:event];
+}
+
 #pragma mark - Override method -
 - (DTGPolicyType)policyType {
     [self doesNotRecognizeSelector:_cmd];
@@ -81,6 +121,10 @@
 - (void)didReceiveNotifyMessage:(const es_message_t *)message {
 }
 
+- (nullable NSString *)targetForMessage:(const es_message_t *)message {
+    return nil;
+}
+
 #pragma mark - Private method -
 - (void)respondMessage:(const es_message_t *)message client:(es_client_t *)client {
     if (message->action_type == ES_ACTION_TYPE_NOTIFY) {
@@ -96,6 +140,11 @@
     } else {
         es_respond_auth_result(client, message, allow ? ES_AUTH_RESULT_ALLOW : ES_AUTH_RESULT_DENY, false);
     }
+    
+    if (allow) return;
+    
+    NSString *target = [self targetForMessage:message];
+    [self recordEvent:[self eventWithMessage:message action:DTG_POLICY_ACTION_BLOCK target:target detail:nil]];
 }
 
 @end

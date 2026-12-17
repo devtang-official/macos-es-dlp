@@ -7,10 +7,12 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		00CD946F30D425860054223F /* libbsm.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 00CD946E30D425860054223F /* libbsm.tbd */; };
 		84C0FFC230C99F060088B395 /* libEndpointSecurity.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 84C0FFC130C99E3D0088B395 /* libEndpointSecurity.tbd */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		00CD946E30D425860054223F /* libbsm.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libbsm.tbd; path = usr/lib/libbsm.tbd; sourceTree = SDKROOT; };
 		84C0FFAD30C99C820088B395 /* DTGLab.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DTGLab.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		84C0FFC130C99E3D0088B395 /* libEndpointSecurity.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = libEndpointSecurity.tbd; path = usr/lib/libEndpointSecurity.tbd; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
@@ -28,6 +30,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				00CD946F30D425860054223F /* libbsm.tbd in Frameworks */,
 				84C0FFC230C99F060088B395 /* libEndpointSecurity.tbd in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -55,6 +58,7 @@
 		84C0FFC030C99E3D0088B395 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				00CD946E30D425860054223F /* libbsm.tbd */,
 				84C0FFC130C99E3D0088B395 /* libEndpointSecurity.tbd */,
 			);
 			name = Frameworks;

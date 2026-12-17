@@ -31,6 +31,11 @@
     return NO;
 }
 
+- (NSString *)targetForMessage:(const es_message_t *)message {
+    const struct statfs *fs = message->event.mount.statfs;
+    return [NSString stringWithFormat:@"%@ (%@)", @(fs->f_mntonname), @(fs->f_mntfromname)];
+}
+
 #pragma mark - Private method -
 - (BOOL)isExternalDevice:(const char *)devicePath {
     // 네트워크 공유처럼 디스크 장치가 아닌 것은 대상이 아니다.

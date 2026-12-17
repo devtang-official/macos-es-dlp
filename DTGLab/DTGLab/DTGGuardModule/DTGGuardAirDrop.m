@@ -36,15 +36,32 @@
     }
     
     // 받기: sharingd 임시 폴더에 파일을 만들지 못하게 한다.
-    if (![self token:dir containsString:"/T/com.apple.sharingd"]) return YES;
+    if (![self isAirDropReceiveDir:dir]) return YES;
     DTG_LOG(DTG_LOG_LEVEL_RELEASE, @"deny create %@", [self stringFromToken:dir]);
     
     return NO;
 }
 
+- (NSString *)targetForMessage:(const es_message_t *)message {
+    const es_event_create_t *create = &message->event.create;
+    if (create->destination_type != ES_DESTINATION_TYPE_NEW_PATH) return nil;
+
+    es_string_token_t dir = create->destination.new_path.dir->path;
+    es_string_token_t filename = create->destination.new_path.filename;
+    if ([self isAirDropBomCreateInDir:dir filename:filename]) {
+        return [NSString stringWithFormat:@"보내기 %@/%@", [self stringFromToken:dir], [self stringFromToken:filename]];
+    }
+    if ([self isAirDropReceiveDir:dir]) return @"받기";
+    return nil;
+}
+
 #pragma mark - Private method -
 - (BOOL)isAirDropBomCreateInDir:(es_string_token_t)dir filename:(es_string_token_t)filename {
     return [self token:dir containsString:"group.com.apple.sharingd"] && [self token:filename hasPrefix:"airdrop-"];
+}
+
+- (BOOL)isAirDropReceiveDir:(es_string_token_t)dir {
+    return [self token:dir containsString:"/T/com.apple.sharingd"];
 }
 
 - (BOOL)isSharingdProcess:(const es_process_t *)process {
@@ -53,10 +70,6 @@
     static const char *const sharingd_id = "com.apple.sharingd";
     es_string_token_t signingId = process->signing_id;
     return signingId.length == strlen(sharingd_id) && strncmp(signingId.data, sharingd_id, signingId.length) == 0;
-}
-
-- (NSString *)stringFromToken:(es_string_token_t)token {
-    return [[NSString alloc] initWithBytes:token.data length:token.length encoding:NSUTF8StringEncoding];
 }
 
 - (BOOL)token:(es_string_token_t)token hasPrefix:(const char *)prefix {
